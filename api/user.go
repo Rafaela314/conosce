@@ -2,15 +2,19 @@ package api
 
 import (
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
 
 type createUserRequest struct {
-	Name string `json:"name" binding:"required"`
+	Email string `json:"email" binding:"required,email"`
+	Name  string `json:"name" binding:"required"`
+	Role  string `json:"role" binding:"required"`
 }
 
-var users []string
+var users []User
+var nextUserID int64 = 1
 
 func (server *Server) createUser(ctx *gin.Context) {
 	var req createUserRequest
@@ -21,9 +25,19 @@ func (server *Server) createUser(ctx *gin.Context) {
 		return
 	}
 
+	// Create new user
+	user := User{
+		ID:        nextUserID,
+		Email:     req.Email,
+		Name:      req.Name,
+		Role:      req.Role,
+		CreatedAt: time.Now(),
+		UpdatedAt: time.Now(),
+	}
+
 	// TODO: this simulates DB tx behavior. Add db driver tx latter on
-	users = append(users, req.Name)
+	users = append(users, user)
+	nextUserID++
 
-	ctx.JSON(http.StatusOK, req.Name)
-
+	ctx.JSON(http.StatusOK, user)
 }
