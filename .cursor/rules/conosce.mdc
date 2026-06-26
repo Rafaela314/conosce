@@ -1,0 +1,28 @@
+---
+description: Conosce Go API conventions for agents
+alwaysApply: true
+---
+
+# conosce
+
+Go 1.20 + Gin training-platform API. Read `AGENTS.md` for full workflow.
+
+## Layout
+
+- `api/` — handlers, routes (`server.go`), models (`models.go`), tests (`*_test.go`)
+- `config/`, `database/` — configuration and DB layer
+- `main.go` — entry point
+
+## Implementation
+
+- Bind requests with `ctx.ShouldBindJSON`; errors via `errorResponse(err)`
+- Register routes in `api/server.go`; follow `api/course.go` patterns
+- Minimize scope; no drive-by refactors
+
+## Verify before PR
+
+```bash
+make vet && make test
+```
+
+Branch: `agent/issue-<n>-<slug>`. PR must link issue (`Closes #N`) and pass CI.

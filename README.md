@@ -189,6 +189,8 @@ The application automatically creates required tables on startup. For production
 4. Add tests
 5. Submit a pull request
 
+For AI-assisted work, see [AGENTS.md](AGENTS.md) and use the **Agent task** issue template.
+
 ## License
 
 This project is licensed under the MIT License.

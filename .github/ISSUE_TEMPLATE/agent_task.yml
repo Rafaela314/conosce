@@ -1,0 +1,61 @@
+name: Agent task
+description: Structured task for AI agents (implementation, tests, PR)
+title: "[Agent] "
+labels: ["agent-ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for work that an agent should pick up, implement, test, and open as a PR.
+        See [AGENTS.md](../blob/main/AGENTS.md) for repo conventions.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One sentence describing what should exist when this is done.
+      placeholder: "Implement GET /users to return all users as JSON."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: Checklist the agent (and reviewer) can verify.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Relevant files, patterns to follow, or links to related issues/PRs.
+      placeholder: |
+        - Follow handler patterns in api/course.go
+        - Register route in api/server.go
+    validations:
+      required: false
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What the agent should NOT change or implement in this task.
+      placeholder: "Auth, pagination, database migrations"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - low
+        - medium
+        - high
+    validations:
+      required: true
